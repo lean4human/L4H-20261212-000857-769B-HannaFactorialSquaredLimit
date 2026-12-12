@@ -24,6 +24,30 @@
           "value": "有限非零极限将确定数列的主导渐近量级，即阶乘平方的常数倍。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant and linear coefficients both equal one. At index two the inclusive summation interval is empty. Every index and subtracted index used by a nonempty summand is positive and smaller than the recurrence index.",
+        "correspondence": {
+          "conclusion": "The real number witnessing the limit must be nonzero, and the normalized sequence converges to that same real number along all natural indices tending to infinity.",
+          "correspondence": "Differentiate the formal exponential and compare the coefficient of degree one less than the recurrence index. Move the term containing the current coefficient to the left, where its remaining multiplier is the reciprocal of the index. The recurrence gives the same differential identity in reverse, and multiplying the generating series by the exponential of the negative exponent gives a constant series with constant term one.",
+          "definitions": "The entry name specifies the formal exponential equation. The coefficients are integers and the generating series is indexed by all natural numbers beginning at zero.",
+          "hypotheses": "The coefficient constraints are the two initial values and the sixth formula, imposed in the rationals at every natural index from two onward.",
+          "reviewer": "site-review-iFMlge0y3gDeO5tvqHaYyGR7m4Mb49itzMjJsqC_ISs",
+          "scope": "This is the independent fourth comment with the original convergence direction. The numerical estimates illustrate the question. The first three comments ask separate parity and residue classification questions.",
+          "source_statement": "The fourth OEIS comment asks whether the coefficients of the defining exponential series, divided by the squares of their factorials, tend to a finite nonzero real number."
+        },
+        "dependencies": "The target imports Mathlib for integer and rational coercions, the finite interval sum, the natural factorial and filter convergence. The fixed upstream coefficient construction supplies evidence for the interpretation of the sequence.",
+        "domains": "The sequence has natural indices and integer values. The formal equation and recurrence are rational. The factorial is the natural factorial and the quotient and limit are real.",
+        "evidence": {
+          "audit_sha256": "e54722a588c3dc2590922005127d58a9cef89256f10a154585e401790eef67a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0c15c765089031db193dec06a14cce3381f0aefd0e3cf6ba3b6be93771d043cf"
+        },
+        "nonvacuity": "The earlier fixed integer coefficient sequence satisfies the same rational recurrence. The recurrence only uses smaller indices and thus determines a unique sequence. The existential quantifier for the limit asserts the conjecture on these coefficients.",
+        "preparer": "site-publication-94d7046bacc55df215aac6ab3e59611fa1c8bd27",
+        "reviewer": "site-review-iFMlge0y3gDeO5tvqHaYyGR7m4Mb49itzMjJsqC_ISs",
+        "source_sha256": "0ee59ad2466831489e4184c034f0def8018c8205ced9c4321f6c35207d8605ab",
+        "target_digest": "f8f93c2298139db8fd292edb2468b8a025d39e7d2208a29997313f9e329b9eb6"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "94d7046bacc55df215aac6ab3e59611fa1c8bd27",
         "sha256": "0ee59ad2466831489e4184c034f0def8018c8205ced9c4321f6c35207d8605ab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f8f93c2298139db8fd292edb2468b8a025d39e7d2208a29997313f9e329b9eb6"
     }
   }
