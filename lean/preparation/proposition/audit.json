@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exponential forces constant coefficient one, and the linear term of the exponent forces coefficient one at index one.",
+      "clause": "integer-sequence-and-generating-equation",
+      "conclusion": "Coefficient comparison in the formal differential identity yields the Lean recurrence. The recurrence and the constant term force the formal exponential equation back by a vanishing derivative.",
+      "definitions": "The ordinary generating series uses its index as the power of the formal variable. Its formal exponential has linear term in the exponent equal to the variable and the stated square weight on each term from degree two.",
+      "dependencies": "The equivalence uses formal differentiation and coefficient convolution over the rationals. The Lean recurrence expresses the result by a rational finite sum.",
+      "hypotheses": "The exponent has zero constant term, so its exponential is defined over the rationals. The Lean conjunction records the equivalent coefficient conditions.",
+      "nonvacuity": "The fixed upstream integer coefficient construction supplies a witness. The defining recurrence determines each later coefficient from smaller indices, so the witness is unique.",
+      "quantifiers": "One integer valued function on all natural indices binds the coefficients in both the defining constraints and the conclusion.",
+      "scope_and_credit": "Hanna’s entry name and generating series introduction supply the definition. This definition is common to the comments about the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal recurrence starts at two, leaving both smaller indices to these explicit base equalities.",
+      "clause": "initial-values",
+      "conclusion": "The two conjuncts state that the coefficient at zero and the coefficient at one each equal one.",
+      "definitions": "The target states these equalities as integer values of the sequence. The same integers give the constant and linear coefficients of the rational formal series.",
+      "dependencies": "The initial equalities use ordinary integer equality. They are also the initial data required for the rational recurrence.",
+      "hypotheses": "The exponential has constant term one, and the term of degree one in the exponent is the formal variable. These force both initial values.",
+      "nonvacuity": "The two prescribed values are integers and agree with both the fixed coefficient definition and the initial terms printed by OEIS.",
+      "quantifiers": "Two equalities apply to the same existentially bound coefficient function, at the natural indices zero and one.",
+      "scope_and_credit": "The sixth OEIS formula lists the two initial values explicitly. They are part of Hanna’s defining sequence data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At recurrence index two the sum is empty and the coefficient equals twice the preceding one. Every summand at a larger index has two positive coefficient indices smaller than the recurrence index, so the natural subtractions have the intended values.",
+      "clause": "rational-recurrence",
+      "conclusion": "The recurrence multiplies the sum of the immediately preceding coefficient and the weighted products by the recurrence index. Distributivity yields the two terms of the sixth formula.",
+      "definitions": "The coefficient weight is the summation index times that index plus two, divided by that index plus one. The sequence factors are evaluated at that index plus one and at the recurrence index minus the summation index minus one.",
+      "dependencies": "The rational coefficients permit exact division and Mathlib supplies the inclusive finite interval. The shift of the summation index by one gives the equivalent upstream interval from two up to the current index excluded.",
+      "hypotheses": "Each integer coefficient and each numeric multiplier is interpreted in the rationals for this equality. The summation denominator is at least two.",
+      "nonvacuity": "The fixed upstream integral normalization takes the positive index times an integer coefficient. On substitution, the denominator cancels in each summand and the fixed recurrence for the normalized coefficients verifies the equality.",
+      "quantifiers": "For every natural recurrence index at least two, the finite sum ranges over all natural summation indices from one to the recurrence index minus two, inclusive.",
+      "scope_and_credit": "The coefficient equality is exactly the sixth formula of OEIS A397242 and defines the sequence used in the fourth comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factorial at zero equals one. Convergence along the natural at-top filter concerns arbitrarily large indices, with no upper cutoff or restriction to a subsequence.",
+      "clause": "finite-nonzero-limit",
+      "conclusion": "The target affirms the existence of a real limit different from zero. Its neighborhood filter is the destination of the convergence and makes finiteness explicit through the real type.",
+      "definitions": "The normalizing denominator is the square of the natural factorial after casting to the reals. The integer coefficient in the numerator is also cast to the reals.",
+      "dependencies": "Mathlib supplies the factorial, coercions into the reals, the at-top filter on naturals and the real neighborhood filter.",
+      "hypotheses": "The normalized coefficient function is the one from the preceding defining constraints. Every factorial is positive, which makes all quotients defined.",
+      "nonvacuity": "The fixed coefficient construction witnesses the recurrence independently of the limit. Hanna’s and Kotesovec’s computations provide finite numerical evidence for the convergence conjecture.",
+      "quantifiers": "There exists a single real limit for the normalized sequence, with filter convergence as the natural index tends to infinity.",
+      "scope_and_credit": "Hanna posed the finite nonzero limit conjecture in the fourth comment. Kotesovec contributed a numerical estimate in the fifth comment.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c15c765089031db193dec06a14cce3381f0aefd0e3cf6ba3b6be93771d043cf",
+  "repository": "lean4human/L4H-20261212-000857-769B-HannaFactorialSquaredLimit",
+  "reviewer_operation": "site-review-iFMlge0y3gDeO5tvqHaYyGR7m4Mb49itzMjJsqC_ISs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry name, the zero offset, the sixth formula and the fourth comment describe a single integer sequence and its proposed finite nonzero real limit after factorial-squared normalization. The four anchors cover the formal exponential definition, both initial coefficients, every term and index of the equivalent rational recurrence, and the exact limit condition. With the two initial values, the coefficient equations are equivalent in both directions to the formal exponential. The three other original comments have their own parity and residue conclusions, and the fifth comment supplies numerical evidence for the same limit.",
+  "source_digest": "0ee59ad2466831489e4184c034f0def8018c8205ced9c4321f6c35207d8605ab",
+  "target_id": "proposition"
+}

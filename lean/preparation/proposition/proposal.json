@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the integer sequence whose ordinary generating series $A(x)=\\sum_{n\\ge 0}a(n)x^n$ satisfies\n\n$$\nA(x)=\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{n^2-1}{n^2}\\,a(n)x^n\\right).\n$$",
+      "id": "integer-sequence-and-generating-equation",
+      "lean_fragment": "  ∃ a : ℕ → ℤ,\n    a 0 = 1 ∧ a 1 = 1 ∧\n    (∀ n : ℕ, 2 ≤ n →\n      (a n : ℚ) = (n : ℚ) *\n        ((a (n - 1) : ℚ) +\n          Finset.sum (Finset.Icc 1 (n - 2)) (fun k =>\n            ((k : ℚ) * ((k : ℚ) + 2) / ((k : ℚ) + 1)) *\n              (a (k + 1) : ℚ) * (a (n - k - 1) : ℚ)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The generating equation is an identity of formal power series over $\\mathbb{Q}$. Equivalently, the sequence is determined by $a(0)=a(1)=1$ and the sixth formula in the entry, with an empty sum equal to zero.",
+      "id": "initial-values",
+      "lean_fragment": "    a 0 = 1 ∧ a 1 = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=n\\,a(n-1)+n\\sum_{k=1}^{n-2}\\frac{k(k+2)}{k+1}\\,a(k+1)a(n-k-1)\n\\qquad(n\\ge 2).\n$$",
+      "id": "rational-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, 2 ≤ n →\n      (a n : ℚ) = (n : ℚ) *\n        ((a (n - 1) : ℚ) +\n          Finset.sum (Finset.Icc 1 (n - 2)) (fun k =>\n            ((k : ℚ) * ((k : ℚ) + 2) / ((k : ℚ) + 1)) *\n              (a (k + 1) : ℚ) * (a (n - k - 1) : ℚ)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that there exists a real number $L\\ne 0$ such that\n\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{(n!)^2}=L.\n$$",
+      "id": "finite-nonzero-limit",
+      "lean_fragment": "    ∃ L : ℝ,\n      L ≠ 0 ∧\n        Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (Nat.factorial n : ℝ) ^ 2)\n          Filter.atTop (nhds L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-94d7046bacc55df215aac6ab3e59611fa1c8bd27",
+  "reading": {
+    "en": {
+      "contribution": "The target uses the equivalent rational coefficient recurrence to specify the integer sequence, then asks whether dividing each coefficient by the square of the corresponding factorial gives a finite nonzero real limit.",
+      "credit": "Paul D. Hanna posed the conjecture in the fourth comment of his OEIS entry. Vaclav Kotesovec supplied a numerical estimate in the fifth comment.",
+      "motivation": "The factorial scale suggested by Hanna’s computation gives a concrete asymptotic question for the coefficients of a recursively defined integer sequence.",
+      "statement": "Let $a(n)$ be the integer sequence whose ordinary generating series $A(x)=\\sum_{n\\ge 0}a(n)x^n$ satisfies\n\n$$\nA(x)=\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{n^2-1}{n^2}\\,a(n)x^n\\right).\n$$\n\nHanna conjectured that there exists a real number $L\\ne 0$ such that\n\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{(n!)^2}=L.\n$$",
+      "title": "Hanna’s factorial-squared limit conjecture for OEIS A397242"
+    },
+    "zh": {
+      "contribution": "命题用等价的有理系数递推确定整数数列，再问各项除以对应的阶乘平方后，是否收敛到有限非零实数。",
+      "credit": "Paul D. Hanna 在他撰写的 OEIS 条目第四条评论中提出猜想。Vaclav Kotesovec 在第五条评论给出数值估计。",
+      "motivation": "Hanna 的数值计算提示了这列递推定义的整数系数可能以阶乘平方为主导量级，由此提出一个具体的渐近问题。",
+      "statement": "设整数数列 $a(n)$ 的普通生成级数为 $A(x)=\\sum_{n\\ge 0}a(n)x^n$，并满足\n\n$$\nA(x)=\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{n^2-1}{n^2}\\,a(n)x^n\\right).\n$$\n\nHanna 猜想存在实数 $L\\ne 0$，使得\n\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{(n!)^2}=L.\n$$",
+      "title": "Hanna 关于 OEIS A397242 阶乘平方归一化极限的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-000857-769B-HannaFactorialSquaredLimit",
+  "review_scope": {
+    "boundary_cases": "The constant and linear coefficients both equal one. At index two the inclusive summation interval is empty. Every index and subtracted index used by a nonempty summand is positive and smaller than the recurrence index.",
+    "correspondence": {
+      "conclusion": "The real number witnessing the limit must be nonzero, and the normalized sequence converges to that same real number along all natural indices tending to infinity.",
+      "correspondence": "Differentiate the formal exponential and compare the coefficient of degree one less than the recurrence index. Move the term containing the current coefficient to the left, where its remaining multiplier is the reciprocal of the index. The recurrence gives the same differential identity in reverse, and multiplying the generating series by the exponential of the negative exponent gives a constant series with constant term one.",
+      "definitions": "The entry name specifies the formal exponential equation. The coefficients are integers and the generating series is indexed by all natural numbers beginning at zero.",
+      "hypotheses": "The coefficient constraints are the two initial values and the sixth formula, imposed in the rationals at every natural index from two onward.",
+      "reviewer": "site-review-iFMlge0y3gDeO5tvqHaYyGR7m4Mb49itzMjJsqC_ISs",
+      "scope": "This is the independent fourth comment with the original convergence direction. The numerical estimates illustrate the question. The first three comments ask separate parity and residue classification questions.",
+      "source_statement": "The fourth OEIS comment asks whether the coefficients of the defining exponential series, divided by the squares of their factorials, tend to a finite nonzero real number."
+    },
+    "dependencies": "The target imports Mathlib for integer and rational coercions, the finite interval sum, the natural factorial and filter convergence. The fixed upstream coefficient construction supplies evidence for the interpretation of the sequence.",
+    "domains": "The sequence has natural indices and integer values. The formal equation and recurrence are rational. The factorial is the natural factorial and the quotient and limit are real.",
+    "nonvacuity": "The earlier fixed integer coefficient sequence satisfies the same rational recurrence. The recurrence only uses smaller indices and thus determines a unique sequence. The existential quantifier for the limit asserts the conjecture on these coefficients.",
+    "preparer": "site-publication-94d7046bacc55df215aac6ab3e59611fa1c8bd27",
+    "reviewer": "site-review-iFMlge0y3gDeO5tvqHaYyGR7m4Mb49itzMjJsqC_ISs",
+    "source_sha256": "0ee59ad2466831489e4184c034f0def8018c8205ced9c4321f6c35207d8605ab",
+    "target_digest": "f8f93c2298139db8fd292edb2468b8a025d39e7d2208a29997313f9e329b9eb6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Fourth comment, with the definition in the entry name and the recurrence in the sixth formula.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the convergence conjecture. Vaclav Kotesovec supplied a numerical estimate in the fifth comment.",
+    "revision": "94d7046bacc55df215aac6ab3e59611fa1c8bd27",
+    "sha256": "0ee59ad2466831489e4184c034f0def8018c8205ced9c4321f6c35207d8605ab"
+  },
+  "source_digest": "0ee59ad2466831489e4184c034f0def8018c8205ced9c4321f6c35207d8605ab",
+  "sources": {
+    "README.md": {
+      "sha256": "0ee59ad2466831489e4184c034f0def8018c8205ced9c4321f6c35207d8605ab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℤ,\n    a 0 = 1 ∧ a 1 = 1 ∧\n    (∀ n : ℕ, 2 ≤ n →\n      (a n : ℚ) = (n : ℚ) *\n        ((a (n - 1) : ℚ) +\n          Finset.sum (Finset.Icc 1 (n - 2)) (fun k =>\n            ((k : ℚ) * ((k : ℚ) + 2) / ((k : ℚ) + 1)) *\n              (a (k + 1) : ℚ) * (a (n - k - 1) : ℚ)))) ∧\n    ∃ L : ℝ,\n      L ≠ 0 ∧\n        Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (Nat.factorial n : ℝ) ^ 2)\n          Filter.atTop (nhds L)\n",
+    "state": "preparing",
+    "target_digest": "f8f93c2298139db8fd292edb2468b8a025d39e7d2208a29997313f9e329b9eb6"
+  },
+  "target_id": "proposition"
+}
