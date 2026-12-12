@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-000857-769B-HannaFactorialSquaredLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the integer sequence whose ordinary generating series $A(x)=\\sum_{n\\ge 0}a(n)x^n$ satisfies\n\n$$\nA(x)=\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{n^2-1}{n^2}\\,a(n)x^n\\right).\n$$\n\nHanna conjectured that there exists a real number $L\\ne 0$ such that\n\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{(n!)^2}=L.\n$$",
+          "title": "Hanna’s factorial-squared limit conjecture for OEIS A397242",
+          "value": "A finite nonzero limit would give the leading asymptotic scale of the sequence as a constant times the square of the factorial."
+        },
+        "zh": {
+          "statement": "设整数数列 $a(n)$ 的普通生成级数为 $A(x)=\\sum_{n\\ge 0}a(n)x^n$，并满足\n\n$$\nA(x)=\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{n^2-1}{n^2}\\,a(n)x^n\\right).\n$$\n\nHanna 猜想存在实数 $L\\ne 0$，使得\n\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{(n!)^2}=L.\n$$",
+          "title": "Hanna 关于 OEIS A397242 阶乘平方归一化极限的猜想",
+          "value": "有限非零极限将确定数列的主导渐近量级，即阶乘平方的常数倍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Fourth comment, with the definition in the entry name and the recurrence in the sixth formula.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the convergence conjecture. Vaclav Kotesovec supplied a numerical estimate in the fifth comment.",
+        "revision": "94d7046bacc55df215aac6ab3e59611fa1c8bd27",
+        "sha256": "0ee59ad2466831489e4184c034f0def8018c8205ced9c4321f6c35207d8605ab"
+      },
+      "state": "preparing",
+      "target_digest": "f8f93c2298139db8fd292edb2468b8a025d39e7d2208a29997313f9e329b9eb6"
+    }
+  }
 }
